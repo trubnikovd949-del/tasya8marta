@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-color: #ffdde1; /* Fallback */
+            background-image: linear-gradient(to top, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        /* Стиль для спящего котика (кнопка) */
+        #sleeping-cat-btn {
+            font-size: 100px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));
+            position: relative;
+            z-index: 10;
+            animation: breathe 3s infinite ease-in-out;
+        }
+
+        #sleeping-cat-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Анимация дыхания во сне */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Значки "Zzz" */
+        .zzz {
+            position: absolute;
+            top: -20px;
+            right: 10px;
+            font-size: 30px;
+            color: #555;
+            font-weight: bold;
+            opacity: 0;
+            animation: floatUp 2s infinite;
+        }
+
+        .zzz:nth-child(2) { animation-delay: 0.5s; right: 30px; top: -40px; }
+        .zzz:nth-child(3) { animation-delay: 1s; right: 50px; top: -60px; }
+
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-30px) scale(1.2); }
+        }
+
+        /* Скрытый блок с поздравлением */
+        #greeting-card {
+            display: none; /* Скрыто по умолчанию */
+            flex-direction: column;
+            align-items: center;
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Проснувшийся котик с цветами */
+        .awake-cat-container {
+            position: relative;
+            font-size: 120px;
+            margin-bottom: 20px;
+        }
+
+        /* Букет (эмодзи цветов) */
+        .bouquet {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            z-index: 5;
+            display: flex;
+            gap: 5px;
+            animation: shake 2s infinite ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(-50%) rotate(-5deg); }
+            50% { transform: translateX(-50%) rotate(5deg); }
+        }
+
+        /* Текст поздравления */
+        .message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            color: #d6336c;
+            line-height: 1.5;
+            font-size: 1.2rem;
+            border: 2px solid #ff9a9e;
+        }
+
+        .message h1 {
+            margin-top: 0;
+            color: #ff6b6b;
+            font-size: 2rem;
+        }
+
+        /* Конфетти (простая реализация) */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Кнопка со спящим котиком -->
+        <button id="sleeping-cat-btn" onclick="wakeUpCat()">
+            🐈
+            <span class="zzz">Z</span>
+            <span class="zzz">z</span>
+            <span class="zzz">z</span>
+        </button>
+
+        <!-- Блок поздравления (появится после клика) -->
+        <div id="greeting-card">
+            <div class="awake-cat-container">
+                <!-- Котик проснулся (глаза открыты) -->
+                🐱
+                <div class="bouquet">
+                    🌹🌹🤍🌹🌹
+                </div>
+            </div>
+            
+            <div class="message">
+                <h1>С 8 Марта!</h1>
+                <p>Мама и бабушка, я вас очень сильно люблю!!!</p>
+                <p>И дарю этот чудесный и большой букет роз! 🌹</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function wakeUpCat() {
+            const catBtn = document.getElementById('sleeping-cat-btn');
+            const card = document.getElementById('greeting-card');
+            
+            // Скрываем спящего котика
+            catBtn.style.display = 'none';
+            
+            // Показываем поздравление
+            card.style.display = 'flex';
+            
+            // Запускаем конфетти
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff0000', '#ffffff', '#ff69b4', '#ffd700'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Случайная позиция и цвет
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confetti.style.top = -10 + 'px';
+                
+                document.body.appendChild(confetti);
+                
+                // Удаляем конфетти после падения, чтобы не засорять память
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+    </script>
+
+</body>
+</html>
